@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Medical & Travel Expense Request</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================= TOOLBAR ================= -->
+
+  <div class="toolbar no-print">
+
+    <select id="datasetSelect">
+      <option value="default">
+        Dataset 1 — Original data
+      </option>
+
+      <option value="expanded">
+        Dataset 2 — Multiple expenses
+      </option>
+    </select>
+
+    <button id="printBtn" type="button">
+      Print / Save PDF
+    </button>
+
+  </div>
+
+
+  <!-- ================= ADD EXPENSE ================= -->
+
+  <section class="expense-form no-print">
+
+    <h2>Add Expense</h2>
+
+    <div class="form-row">
+
+      <label for="expenseType">
+        Expense Type:
+      </label>
+
+      <select id="expenseType">
+
+        <option value="prescription">
+          Prescription Drugs
+        </option>
+
+        <option value="otc">
+          Over-the-Counter Drugs
+        </option>
+
+        <option value="supplies">
+          Medical Supplies
+        </option>
+
+        <option value="parking">
+          Parking
+        </option>
+
+        <option value="mileage">
+          Mileage
+        </option>
+
+        <option value="taxi">
+          Bus or Taxi
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div
+      id="expenseFields"
+      class="form-fields"
+    ></div>
+
+
+    <button
+      id="addExpenseBtn"
+      type="button"
+    >
+      Add Expense
+    </button>
+
+  </section>
+
+
+  <!-- ================= REPORT ================= -->
+
+  <main
+    id="report"
+    class="report"
+  ></main>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

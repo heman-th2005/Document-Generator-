@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Worker Progress Report</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       TOOLBAR
+  ====================================================== -->
+
+  <div class="toolbar no-print">
+
+    <select id="datasetSelect">
+      <option value="default">
+        Dataset 1 — Original data
+      </option>
+
+      <option value="alternate">
+        Dataset 2 — Different responses
+      </option>
+    </select>
+
+    <button id="printBtn">
+      Print / Save PDF
+    </button>
+
+    <button id="editBtn">
+      Edit Report
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       USER ENTRY FORM
+  ====================================================== -->
+
+  <section
+    id="editor"
+    class="editor no-print"
+  >
+
+    <h2>
+      Worker Progress Report — Data Entry
+    </h2>
+
+    <div class="form-grid">
+
+      <!-- Return to Work -->
+
+      <div class="form-group">
+
+        <label for="returnStatus">
+          Return to Work
+        </label>
+
+        <select id="returnStatus">
+
+          <option value="no-missed">
+            I have not missed time from work
+          </option>
+
+          <option value="not-returned">
+            I have not returned to work
+          </option>
+
+          <option value="returned">
+            I returned to work
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="returnDate">
+          Return Date
+        </label>
+
+        <input
+          id="returnDate"
+          type="text"
+          placeholder="March 15, 2024"
+        >
+
+      </div>
+
+
+      <!-- Working Status -->
+
+      <div class="form-group">
+
+        <label for="working">
+          Current Working Status
+        </label>
+
+        <select id="working">
+
+          <option value="full-regular">
+            Full duties, regular hours
+          </option>
+
+          <option value="full-reduced">
+            Full duties, reduced hours
+          </option>
+
+          <option value="modified-regular">
+            Modified duties, regular hours
+          </option>
+
+          <option value="modified-reduced">
+            Modified duties, reduced hours
+          </option>
+
+          <option value="other">
+            Other
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="otherWorking">
+          Other Working Details
+        </label>
+
+        <input
+          id="otherWorking"
+          type="text"
+          placeholder="Enter details"
+        >
+
+      </div>
+
+
+      <!-- Progress -->
+
+      <div class="form-group full">
+
+        <label for="progress">
+          Return to Work Progress
+        </label>
+
+        <textarea
+          id="progress"
+          rows="3"
+          placeholder="Describe your progress..."
+        ></textarea>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="expectedReturn">
+          Expected Return Date
+        </label>
+
+        <input
+          id="expectedReturn"
+          type="text"
+          placeholder="April 5, 2024"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="employerContact">
+          Employer Contact
+        </label>
+
+        <input
+          id="employerContact"
+          type="text"
+          placeholder="Name"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="employerContactDate">
+          Employer Contact Date
+        </label>
+
+        <input
+          id="employerContactDate"
+          type="text"
+          placeholder="March 15, 2024"
+        >
+
+      </div>
+
+
+      <div class="form-group full">
+
+        <label for="concerns">
+          Concerns About Returning to Work
+        </label>
+
+        <textarea
+          id="concerns"
+          rows="3"
+          placeholder="Enter concerns..."
+        ></textarea>
+
+      </div>
+
+
+      <!-- Recovery -->
+
+      <div class="form-group">
+
+        <label for="recovery">
+          Recovery Status
+        </label>
+
+        <select id="recovery">
+
+          <option value="fully">
+            Fully recovered
+          </option>
+
+          <option value="not-fully">
+            Not fully recovered
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="pain">
+          Pain Level (1–10)
+        </label>
+
+        <input
+          id="pain"
+          type="number"
+          min="1"
+          max="10"
+        >
+
+      </div>
+
+
+      <div class="form-group full">
+
+        <label for="recoveryComments">
+          Recovery Comments
+        </label>
+
+        <textarea
+          id="recoveryComments"
+          rows="3"
+          placeholder="Enter recovery comments..."
+        ></textarea>
+
+      </div>
+
+
+      <!-- Medical Treatment -->
+
+      <div class="form-group">
+
+        <label for="treatment">
+          Medical Treatment
+        </label>
+
+        <select id="treatment">
+
+          <option value="continuing">
+            Continuing treatment
+          </option>
+
+          <option value="not-continuing">
+            Not continuing treatment
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="providerType">
+          Provider Type
+        </label>
+
+        <input
+          id="providerType"
+          type="text"
+          placeholder="Physiotherapist"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="lastTreatmentDate">
+          Last Treatment Date
+        </label>
+
+        <input
+          id="lastTreatmentDate"
+          type="text"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="lastProvider">
+          Last Provider
+        </label>
+
+        <input
+          id="lastProvider"
+          type="text"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="nextTreatmentDate">
+          Next Treatment Date
+        </label>
+
+        <input
+          id="nextTreatmentDate"
+          type="text"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="nextProvider">
+          Next Provider
+        </label>
+
+        <input
+          id="nextProvider"
+          type="text"
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="physioFrequency">
+          Treatment Frequency
+        </label>
+
+        <input
+          id="physioFrequency"
+          type="text"
+          placeholder="Twice weekly"
+        >
+
+      </div>
+
+
+      <!-- Medication -->
+
+      <div class="form-group">
+
+        <label for="medication">
+          Medication
+        </label>
+
+        <select id="medication">
+
+          <option value="taking">
+            Taking medication
+          </option>
+
+          <option value="not-taking">
+            Not taking medication
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="medicationName">
+          Medication Name
+        </label>
+
+        <input
+          id="medicationName"
+          type="text"
+        >
+
+      </div>
+
+
+      <!-- Exercises -->
+
+      <div class="form-group">
+
+        <label for="homeExercises">
+          Home Exercises
+        </label>
+
+        <select id="homeExercises">
+
+          <option value="doing">
+            Doing home exercises
+          </option>
+
+          <option value="not-doing">
+            Not doing home exercises
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group full">
+
+        <label for="exercises">
+          Exercises
+        </label>
+
+        <textarea
+          id="exercises"
+          rows="4"
+        ></textarea>
+
+      </div>
+
+
+      <div class="form-group full">
+
+        <label for="otherInfo">
+          Other Information
+        </label>
+
+        <textarea
+          id="otherInfo"
+          rows="4"
+        ></textarea>
+
+      </div>
+
+    </div>
+
+    <button
+      id="updateBtn"
+      class="primary-btn"
+    >
+      Update Report
+    </button>
+
+  </section>
+
+
+  <!-- =====================================================
+       REPORT
+  ====================================================== -->
+
+  <main
+    id="report"
+    class="report"
+  ></main>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
